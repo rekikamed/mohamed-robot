@@ -40,13 +40,16 @@
   .btn { display: inline-block; background: var(--orange); color: #fff; padding: 12px 22px; border-radius: 14px;
          box-shadow: 0 4px 0 #d96a22; font-family: "Baloo 2"; font-size: 18px; }
   .btn:hover { text-decoration: none; transform: translateY(1px); box-shadow: 0 3px 0 #d96a22; }
-  .robot { width: 100%; max-width: 260px; justify-self: center; }
+  .portrait { position: relative; width: 100%; max-width: 260px; justify-self: center; }
+  .portrait .photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%;
+                     border-radius: 50%; border: 8px solid #fff; box-shadow: 0 0 0 6px var(--blue), 0 14px 30px rgba(27,33,64,.18); }
+  .robot { position: absolute; width: 42%; right: -14px; bottom: -22px; filter: drop-shadow(0 6px 8px rgba(27,33,64,.18)); }
   .robot .eye { animation: blink 4s infinite; transform-origin: center; transform-box: fill-box; }
   .robot .antenna { animation: glow 1.6s infinite alternate; }
   @keyframes blink { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
   @keyframes glow { from { fill: #ff8a3d; } to { fill: #ffc940; } }
   @media (max-width: 720px) { .hero { grid-template-columns: 1fr; text-align: center; padding-top: 36px; }
-    .hero p { margin-left: auto; margin-right: auto; } .robot { max-width: 180px; grid-row: 1; } .hero h1 { font-size: 40px; } }
+    .hero p { margin-left: auto; margin-right: auto; } .portrait { max-width: 200px; grid-row: 1; } .hero h1 { font-size: 40px; } }
 
   /* ---------- STATS ---------- */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
@@ -78,6 +81,14 @@
                    font-size: 14px; margin-bottom: 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .chip { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #eef2ff; color: var(--blue); }
+  .group { margin-bottom: 34px; }
+  .group-title { display: flex; align-items: center; gap: 10px; font-size: 26px; margin: 0 0 14px;
+                 padding-bottom: 8px; border-bottom: 3px solid var(--gc); }
+  .group-title span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--gc); font-size: 22px; }
+  .group-title small { font-family: Nunito, sans-serif; font-size: 14px; font-weight: 700; color: var(--muted); margin-left: auto; }
+  .g-py { --gc: #ffe08a; } .g-scratch { --gc: #ffd0b0; } .g-arduino { --gc: #b8e9dc; }
+  .card.soon { border-style: dashed; } .card.soon:hover { transform: none; box-shadow: none; }
+  .bg-py { background: linear-gradient(135deg, #fff4cc, #ffe08a); }
   .card .links { margin-top: auto; display: flex; gap: 14px; font-size: 15px; }
   .bg1 { background: linear-gradient(135deg,#dbe5ff,#b9ccff); } .bg2 { background: linear-gradient(135deg,#ffe3cf,#ffc59c); }
   .bg3 { background: linear-gradient(135deg,#d2f7ec,#a3ecd6); } .bg4 { background: linear-gradient(135deg,#ece3ff,#d2bfff); }
@@ -131,7 +142,9 @@
       <p>I'm a young maker in my school's robotics club. I love building robots, writing code to make them move, and fixing them when they don't! Here are the things I've built.</p>
       <a class="btn" href="#robots">See my robots →</a>
     </div>
-    <!-- Friendly robot drawing (instead of a face photo) -->
+    <!-- Mohamed's photo, with his little robot mascot in the corner -->
+    <div class="portrait">
+    <img class="photo" src="photos/mohamed.jpg" alt="Mohamed smiling, wearing round glasses" width="520" height="638">
     <svg class="robot" viewBox="0 0 200 220" aria-hidden="true">
       <line x1="100" y1="22" x2="100" y2="48" stroke="#1b2140" stroke-width="5" stroke-linecap="round"/>
       <circle class="antenna" cx="100" cy="18" r="10" fill="#ff8a3d"/>
@@ -146,6 +159,7 @@
       <circle cx="82" cy="171" r="7" fill="#ffc940"/><circle cx="100" cy="171" r="7" fill="#22c39a"/><circle cx="118" cy="171" r="7" fill="#ff8a3d"/>
       <rect x="66" y="196" width="22" height="18" rx="6" fill="#1b2140"/><rect x="112" y="196" width="22" height="18" rx="6" fill="#1b2140"/>
     </svg>
+    </div>
   </div>
 
   <!-- ================= STATS (update the numbers) ================= -->
@@ -157,59 +171,80 @@
   </div>
 
   <!-- ================= ROBOTS / PROJECTS =================
-       To add a project: copy one <article class="card"> ... </article> block.
+       To add a project: copy one <article class="card"> ... </article> block
+       into the right group (Python, Scratch or Arduino) and update the "N projects" count.
        To use a photo: put it in an images/ folder and replace the emoji with
        <img src="images/your-photo.jpg" alt="Description of the robot">          -->
   <section id="robots">
     <h2>🤖 My Robots</h2>
-    <p class="sub">Projects from the robotics club, newest first.</p>
-    <div class="projects">
-
-      <article class="card">
-        <div class="pic bg1"><span class="date">Nov 2026</span>🚗</div>
-        <div class="body">
-          <h3>Line-Follower Car</h3>
-          <p>A small car that follows a black line on the floor using two light sensors.</p>
-          <div class="learned">💡 <b>What I learned:</b> how sensors read light and dark, and how to use “if / else” in code.</div>
-          <div class="chips"><span class="chip">Arduino</span><span class="chip">IR sensors</span><span class="chip">C++</span></div>
-          <div class="links"><a href="#">▶ Video</a><a href="#">💾 Code</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="pic bg2"><span class="date">Sep 2026</span>🦾</div>
-        <div class="body">
-          <h3>Robotic Arm</h3>
-          <p>An arm with 3 servo motors that can pick up and move small objects.</p>
-          <div class="learned">💡 <b>What I learned:</b> how servo motors turn to an exact angle.</div>
-          <div class="chips"><span class="chip">Servo motors</span><span class="chip">Cardboard</span><span class="chip">Arduino</span></div>
-          <div class="links"><a href="#">▶ Video</a><a href="#">📷 Photos</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="pic bg3"><span class="date">May 2026</span>🧱</div>
-        <div class="body">
-          <h3>Obstacle-Avoiding Robot</h3>
-          <p>A LEGO robot that sees walls with an ultrasonic sensor and turns away before crashing.</p>
-          <div class="learned">💡 <b>What I learned:</b> measuring distance with sound, and loops.</div>
-          <div class="chips"><span class="chip">LEGO</span><span class="chip">Ultrasonic sensor</span><span class="chip">Scratch</span></div>
-          <div class="links"><a href="#">▶ Video</a></div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="pic bg4"><span class="date">Feb 2026</span>💡</div>
-        <div class="body">
-          <h3>Traffic Light</h3>
-          <p>My very first project: three LEDs that change like a real traffic light.</p>
-          <div class="learned">💡 <b>What I learned:</b> how to wire an LED and use delays in code.</div>
-          <div class="chips"><span class="chip">LEDs</span><span class="chip">Breadboard</span><span class="chip">Arduino</span></div>
-          <div class="links"><a href="#">💾 Code</a></div>
-        </div>
-      </article>
-
+    <p class="sub">Projects from the robotics club, grouped by what I used to program them.</p>
+    <div class="group g-py">
+      <h3 class="group-title"><span>🐍</span> Python <small>1 project on the way</small></h3>
+      <div class="projects">
+        <article class="card soon">
+          <div class="pic bg-py">🐍</div>
+          <div class="body">
+            <h3>Coming soon…</h3>
+            <p>I'm learning Python right now. My first Python robot project will appear here!</p>
+          </div>
+        </article>
+      </div>
     </div>
+
+    <div class="group g-scratch">
+      <h3 class="group-title"><span>🧩</span> Scratch <small>1 project</small></h3>
+      <div class="projects">
+        <article class="card">
+          <div class="pic bg3"><span class="date">May 2026</span>🧱</div>
+          <div class="body">
+            <h3>Obstacle-Avoiding Robot</h3>
+            <p>A LEGO robot that sees walls with an ultrasonic sensor and turns away before crashing.</p>
+            <div class="learned">💡 <b>What I learned:</b> measuring distance with sound, and loops.</div>
+            <div class="chips"><span class="chip">LEGO</span><span class="chip">Ultrasonic sensor</span><span class="chip">Scratch</span></div>
+            <div class="links"><a href="#">▶ Video</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="group g-arduino">
+      <h3 class="group-title"><span>🔌</span> Arduino <small>3 projects</small></h3>
+      <div class="projects">
+        <article class="card">
+          <div class="pic bg1"><span class="date">Nov 2026</span>🚗</div>
+          <div class="body">
+            <h3>Line-Follower Car</h3>
+            <p>A small car that follows a black line on the floor using two light sensors.</p>
+            <div class="learned">💡 <b>What I learned:</b> how sensors read light and dark, and how to use “if / else” in code.</div>
+            <div class="chips"><span class="chip">Arduino</span><span class="chip">IR sensors</span><span class="chip">C++</span></div>
+            <div class="links"><a href="#">▶ Video</a><a href="#">💾 Code</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="pic bg2"><span class="date">Sep 2026</span>🦾</div>
+          <div class="body">
+            <h3>Robotic Arm</h3>
+            <p>An arm with 3 servo motors that can pick up and move small objects.</p>
+            <div class="learned">💡 <b>What I learned:</b> how servo motors turn to an exact angle.</div>
+            <div class="chips"><span class="chip">Servo motors</span><span class="chip">Cardboard</span><span class="chip">Arduino</span></div>
+            <div class="links"><a href="#">▶ Video</a><a href="#">📷 Photos</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="pic bg4"><span class="date">Feb 2026</span>💡</div>
+          <div class="body">
+            <h3>Traffic Light</h3>
+            <p>My very first project: three LEDs that change like a real traffic light.</p>
+            <div class="learned">💡 <b>What I learned:</b> how to wire an LED and use delays in code.</div>
+            <div class="chips"><span class="chip">LEDs</span><span class="chip">Breadboard</span><span class="chip">Arduino</span></div>
+            <div class="links"><a href="#">💾 Code</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
   </section>
 
   <!-- ================= SKILLS (width: % = how confident he feels) ================= -->
@@ -231,7 +266,7 @@
     <h2>🏆 Competitions & Events</h2>
     <p class="sub">Places where my robots showed what they can do.</p>
     <ul class="timeline">
-      <li><time>Mmm 2026</time><b>Name of Competition</b><span>Our team won 2nd place with the line-follower car.</span></li>
+      <li><time>Season 2025–26</time><b><a href="https://www.first-lego-league.org/" target="_blank" rel="noopener">FIRST LEGO League</a></b><span>I took part in the 2025–26 season with my club team: we designed, built and programmed a LEGO robot to solve missions on the competition table.</span></li>
       <li><time>Mmm 2026</time><b>Club Open Day</b><span>I showed the robotic arm to parents and visitors.</span></li>
     </ul>
   </section>
